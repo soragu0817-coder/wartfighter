@@ -171,3 +171,6 @@ table{border-collapse:collapse;width:100%}
 .link-card:hover{border-color:var(--main)}
 .link-card span{font-size:.9rem;font-weight:700;color:var(--main)}
 .photo-empty{padding:28px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.logo{flex-shrink:0}
+.logo small{white-space:nowrap}
+@media(min-width:1001px){.menu{gap:13px}}

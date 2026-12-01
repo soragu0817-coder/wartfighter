@@ -6,7 +6,7 @@
 - `static/` 폴더 파일(네이버·구글 확인 파일 등)은 빌드 때 사이트 맨 위에 그대로 복사된다. 지우지 않는다.
 - 페이지 구성: 메뉴마다 따로 된 페이지다(한 페이지에 이어 붙이지 않는다).
   - `content/index.html` 첫 화면(히어로 + 메뉴 안내 카드)
-  - `content/pages/*.html` 메뉴별 페이지: wart(편평사마귀란, 맨 아래 전후사진) / treatment(치료방법) / cost(비용) / skintag(쥐젖) / milium(비립종) / sk(검버섯·점, 맨 아래 전후사진) / cases(전후사진 모음) / faq / access(오시는 길·상담 예약). 머리말에 path·nav·label·title·description·h1·lead.
+  - `content/pages/*.html` 메뉴별 페이지: wart(편평사마귀란, 맨 아래 전후사진) / treatment(치료방법) / cost(비용) / skintag(쥐젖) / milium(비립종) / sk(검버섯·주근깨·흑자·기미, 맨 아래 검버섯 전후사진) / mole(점) / cases(전후사진 모음) / faq / access(오시는 길·상담 예약). 머리말에 path·nav·label·title·description·h1·lead.
   - `content/doctor.html` 의료진 소개 — 원장 칼럼 목록(/column/) 맨 위에 고정.
   - `content/cta.html` 모든 페이지 맨 아래 상담 배너.
   - 메뉴 순서는 `build.py`의 `NAV`.

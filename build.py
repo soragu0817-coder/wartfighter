@@ -2,7 +2,7 @@
 """wartfighter — 후한의원 천안점 편평사마귀·쥐젖·잡티 제거 사이트 빌더.
 
 content/index.html      메인(첫 화면 + 메뉴 안내)
-content/pages/*.html    메뉴별 페이지 (편평사마귀란·치료방법·비용·쥐젖·비립종·검버섯·점·전후사진·FAQ·오시는 길)
+content/pages/*.html    메뉴별 페이지 (편평사마귀란·치료방법·비용·쥐젖·비립종·검버섯·주근깨·흑자·기미·점·전후사진·FAQ·오시는 길)
 content/doctor.html     의료진 소개 — 원장 칼럼 목록 맨 위에 고정
 content/cta.html        모든 페이지 맨 아래 상담 배너
 content/column/*.html   원장 칼럼 (맨 위 <!--meta {...} --> 머리말)
@@ -50,7 +50,8 @@ NAV = [
     ("비용", "/cost/"),
     ("쥐젖", "/skintag/"),
     ("비립종", "/milium/"),
-    ("검버섯·점", "/sk/"),
+    ("검버섯·주근깨·흑자·기미", "/sk/"),
+    ("점", "/mole/"),
     ("전후사진", "/cases/"),
     ("원장 칼럼", "/column/"),
     ("FAQ", "/faq/"),
