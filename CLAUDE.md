@@ -10,7 +10,7 @@
   - `content/doctor.html` 의료진 소개 — 원장 칼럼 목록(/column/) 맨 위에 고정.
   - `content/cta.html` 모든 페이지 맨 아래 상담 배너.
   - 메뉴 순서는 `build.py`의 `NAV`.
-- 검버섯 전후사진은 자리만 있음(sk.html·cases.html의 주석). 사진을 받으면 `assets/images/sk1-before.jpg`처럼 넣고 주석을 풀고 "준비하고 있습니다" 문구를 지운다.
+- 전후사진 추가: `assets/cases/`에 `이름-before.jpg`/`이름-after.jpg`(같은 크기·같은 부위 위치로 맞춰 자름)로 넣고 본문에서 `{assets}/cases/파일명`으로 쓴다. `<figcaption><b>부위 · 기간</b> YY.MM.DD → YY.MM.DD</figcaption>` 형식. 해당 질환 페이지 맨 아래와 cases.html 둘 다에 넣는다. (`assets/images/`에 파일을 넣으면 모든 이미지가 로컬로 바뀌니 사례 사진은 넣지 않는다.)
 - 이미지: `assets/images/`에 파일(logo.png, hero-main.jpg, treatment-co2.jpg, treatment-eryag.jpg, skintag-intro.jpg, doctor-gu.jpg, wart1~4-before/after.jpg)을 넣으면 자동으로 그쪽을 쓴다. 폴더가 비어 있으면 hoocawart.com의 같은 이름 이미지를 불러온다.
 - hoocawart.com과 구성은 같지만 문장은 다르게 쓴다(검색 중복 문서 방지). hoocawart.com 문장을 그대로 복사하지 않는다.
 

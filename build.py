@@ -92,6 +92,7 @@ def fill(body, depth):
     return (body.replace("{img}", img_base(depth))
                 .replace("{events}", SITE["events"])
                 .replace("{reservation}", SITE["reservation"])
+                .replace("{assets}", ("../" * depth if depth else "./") + "assets")
                 .replace("{naver_place}", SITE["naver_place"]))
 
 
