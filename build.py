@@ -28,6 +28,7 @@ SITE = {
     "address": "충남 천안시 동남구 만남로 52, 문타워 3층",
     "phone": "041-622-7073",
     "events": "https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1744",
+    "reservation": "https://ca.hooclinic.co.kr/clinicPriceSide/reservation.php",
     "kakao": "https://pf.kakao.com/_eNnPj",
     "naver_booking": "https://m.place.naver.com/hospital/37803413/booking",
     "naver_place": "https://m.place.naver.com/hospital/37803413/home",
@@ -88,6 +89,7 @@ def img_base(depth):
 def fill(body, depth):
     return (body.replace("{img}", img_base(depth))
                 .replace("{events}", SITE["events"])
+                .replace("{reservation}", SITE["reservation"])
                 .replace("{naver_place}", SITE["naver_place"]))
 
 
@@ -130,7 +132,7 @@ def header(depth):
     return f"""<header class="top">
   <div class="wrap bar">
     <a class="logo" href="{rel(depth, '/')}"><img src="{img_base(depth)}/logo.png" alt="후한의원 천안점 로고" width="36" height="36"><span>후한의원 천안점<small>HOO KOREAN MEDICAL CLINIC</small></span></a>
-    <nav class="menu" id="menu">{links}<a class="cta-link" href="{SITE['events']}" target="_blank" rel="noopener">상담·예약</a></nav>
+    <nav class="menu" id="menu">{links}<a class="cta-link" href="{SITE['reservation']}" target="_blank" rel="noopener">상담·예약</a></nav>
     <button class="burger" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
 </header>
@@ -139,7 +141,7 @@ def header(depth):
 
 def footer(depth):
     return f"""<div class="dock">
-  <a href="{SITE['events']}" target="_blank" rel="noopener">상담 신청</a>
+  <a href="{SITE['reservation']}" target="_blank" rel="noopener">상담 신청</a>
   <a href="{SITE['kakao']}" target="_blank" rel="noopener">카카오톡</a>
   <a href="{SITE['naver_booking']}" target="_blank" rel="noopener">네이버 예약</a>
   <a class="call" href="tel:{SITE['phone']}">전화 상담</a>
