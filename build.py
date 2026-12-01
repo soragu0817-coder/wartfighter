@@ -19,8 +19,8 @@ ASSETS = ROOT / "assets"
 # ── 사이트 공통 정보 (바뀌면 여기만 고치세요) ─────────────────────────
 SITE = {
     # 도메인을 사면 여기를 "https://도메인" 으로 바꾸고 DOMAIN도 채우세요.
-    "base_url": "https://soragu0817-coder.github.io/wartfighter",
-    "domain": "",  # 예: "wartfighter.kr" — 채우면 docs/CNAME 이 만들어집니다.
+    "base_url": "https://wartfighter.kr",
+    "domain": "wartfighter.kr",  # 예: "wartfighter.kr" — 채우면 docs/CNAME 이 만들어집니다.
     "site_name": "후한의원 천안점 편평사마귀·쥐젖·잡티 제거",
     "clinic": "후한의원 천안점",
     "doctor": "구소라",

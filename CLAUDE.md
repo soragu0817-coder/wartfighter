@@ -1,7 +1,7 @@
 # wartfighter — 후한의원 천안점 편평사마귀·쥐젖·잡티 제거 사이트 작업 규칙
 
 후한의원 천안점(대표원장 구소라 한의사)의 편평사마귀·쥐젖·비립종·검버섯·점 제거 전문 사이트. 정적 사이트이며 `python3 build.py`로 `docs/`를 만들고, main 브랜치에 푸시하면 GitHub Pages에 반영된다.
-- 지금 주소: https://soragu0817-coder.github.io/wartfighter/ (도메인 미정)
+- 주소: https://wartfighter.kr (GitHub Pages, 저장소 soragu0817-coder/wartfighter)
 - 도메인을 사면 `build.py`의 `SITE["base_url"]`을 `https://도메인`으로, `SITE["domain"]`을 도메인으로 바꾸고 빌드한다(→ `docs/CNAME` 생성).
 - 메인 페이지 본문은 `content/index.html` 하나. 섹션 순서·가격·전후사진·의료진 정보가 여기 있다.
 - 이미지: `assets/images/`에 파일(logo.png, hero-main.jpg, treatment-co2.jpg, treatment-eryag.jpg, skintag-intro.jpg, doctor-gu.jpg, wart1~4-before/after.jpg)을 넣으면 자동으로 그쪽을 쓴다. 폴더가 비어 있으면 hoocawart.com의 같은 이름 이미지를 불러온다.
