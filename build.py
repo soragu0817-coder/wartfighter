@@ -33,7 +33,7 @@ SITE = {
     "naver_place": "https://m.place.naver.com/hospital/37803413/home",
     "homepage": "https://ca.hooclinic.co.kr/",
     # 검색엔진 소유확인 코드 (등록 후 채우기)
-    "naver_verify": "",
+    "naver_verify": "850a64b7210d44c034456676a3d0bb6be4ec2f9a",
     "google_verify": "",
 }
 
@@ -221,6 +221,10 @@ def main():
     OUT.mkdir()
     shutil.copytree(ASSETS, OUT / "assets")
     (OUT / ".nojekyll").write_text("")
+    # static/ 폴더의 파일(검색엔진 확인 파일 등)은 사이트 맨 위에 그대로 복사
+    for f in (ROOT / "static").glob("*"):
+        if f.is_file():
+            shutil.copy(f, OUT / f.name)
     if SITE["domain"]:
         (OUT / "CNAME").write_text(SITE["domain"] + "\n")
 
