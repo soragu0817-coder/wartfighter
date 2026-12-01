@@ -34,7 +34,7 @@ SITE = {
     "homepage": "https://ca.hooclinic.co.kr/",
     # 검색엔진 소유확인 코드 (등록 후 채우기)
     "naver_verify": "850a64b7210d44c034456676a3d0bb6be4ec2f9a",
-    "google_verify": "",
+    "google_verify": "d9Fah-OKH16o7hPeu9_XKfTC7OKWX8BelTWsxkhRu6c",
 }
 
 # 이미지 위치. assets/images/ 에 같은 이름의 파일을 넣으면 자동으로 그쪽을 씁니다.
