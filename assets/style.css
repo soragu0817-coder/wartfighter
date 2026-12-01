@@ -160,3 +160,14 @@ table{border-collapse:collapse;width:100%}
 .f-name{color:#fff;font-weight:800;font-size:1rem}
 .copy{font-size:.75rem;opacity:.7;margin-top:1.4em}
 .logo img{width:36px;height:36px;overflow:hidden;flex:none;object-fit:contain}
+
+/* 메뉴별 페이지 머리 */
+.page-head{background:var(--accent);padding:36px 0 32px}
+.page-head .crumb{margin-bottom:12px}
+.page-head h1{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:.4em}
+.page-head .lead{color:var(--muted);margin:0}
+.menu a.on{color:var(--main);font-weight:700}
+.link-card{display:block;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.link-card:hover{border-color:var(--main)}
+.link-card span{font-size:.9rem;font-weight:700;color:var(--main)}
+.photo-empty{padding:28px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}

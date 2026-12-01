@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """wartfighter — 후한의원 천안점 편평사마귀·쥐젖·잡티 제거 사이트 빌더.
 
-content/index.html      메인 랜딩 페이지 본문
+content/index.html      메인(첫 화면 + 메뉴 안내)
+content/pages/*.html    메뉴별 페이지 (편평사마귀란·치료방법·비용·쥐젖·비립종·검버섯·점·전후사진·FAQ·오시는 길)
+content/doctor.html     의료진 소개 — 원장 칼럼 목록 맨 위에 고정
+content/cta.html        모든 페이지 맨 아래 상담 배너
 content/column/*.html   원장 칼럼 (맨 위 <!--meta {...} --> 머리말)
 assets/                 스타일·스크립트·이미지
 
@@ -42,17 +45,16 @@ SITE = {
 IMG_FALLBACK = "https://hoocawart.com/assets/images"
 
 NAV = [
-    ("편평사마귀란", "/#about"),
-    ("치료방법", "/#treatment"),
-    ("비용", "/#cost"),
-    ("쥐젖", "/#skintag"),
-    ("비립종", "/#milium"),
-    ("검버섯·점", "/#sk"),
-    ("전후사진", "/#cases"),
+    ("편평사마귀란", "/wart/"),
+    ("치료방법", "/treatment/"),
+    ("비용", "/cost/"),
+    ("쥐젖", "/skintag/"),
+    ("비립종", "/milium/"),
+    ("검버섯·점", "/sk/"),
+    ("전후사진", "/cases/"),
     ("원장 칼럼", "/column/"),
-    ("의료진", "/#doctor"),
-    ("FAQ", "/#faq"),
-    ("오시는 길", "/#access"),
+    ("FAQ", "/faq/"),
+    ("오시는 길", "/access/"),
 ]
 
 
@@ -127,8 +129,10 @@ def head(meta, url, depth, ld):
 """
 
 
-def header(depth):
-    links = "".join(f'<a href="{rel(depth, h)}">{t}</a>' for t, h in NAV)
+def header(depth, current=""):
+    links = "".join(
+        f'<a href="{rel(depth, h)}"{" class=\"on\"" if current and h.strip("/") == current.strip("/").split("/")[0] else ""}>{t}</a>'
+        for t, h in NAV)
     return f"""<header class="top">
   <div class="wrap bar">
     <a class="logo" href="{rel(depth, '/')}"><img src="{img_base(depth)}/logo.png" alt="후한의원 천안점 로고" width="36" height="36"><span>후한의원 천안점<small>HOO KOREAN MEDICAL CLINIC</small></span></a>
@@ -192,9 +196,21 @@ def write(path_rel, meta, body, depth, ld):
     # 본문 안 사이트 내부 링크(/x/)도 상대경로로
     body = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{rel(depth, m.group(1))}"', body)
     ld = [x for x in ld + [faq_ld(body)] if x]
-    out.write_text(head(meta, url, depth, ld) + header(depth) + "<main>\n" + body + "\n</main>\n" + footer(depth), encoding="utf-8")
+    out.write_text(head(meta, url, depth, ld) + header(depth, path_rel) + "<main>\n" + body + "\n</main>\n" + footer(depth), encoding="utf-8")
     print("built", out.relative_to(ROOT))
     return url
+
+
+def page_head(meta):
+    return f"""<section class="page-head">
+  <div class="wrap">
+    <nav class="crumb"><a href="/">홈</a> › {html.escape(meta["nav"])}</nav>
+    <p class="label">{html.escape(meta["label"])}</p>
+    <h1>{html.escape(meta["h1"])}</h1>
+    <p class="lead">{html.escape(meta["lead"])}</p>
+  </div>
+</section>
+"""
 
 
 def column_page(meta, body):
@@ -210,7 +226,7 @@ def column_page(meta, body):
 {note}
 </article>
 <div class="links-box">
-  <p><a href="/#cost">편평사마귀·쥐젖·잡티 제거 비용 보기 ›</a></p>
+  <p><a href="/cost/">편평사마귀·쥐젖·잡티 제거 비용 보기 ›</a></p>
   <p><a href="{SITE['events']}" target="_blank" rel="noopener">후한의원 천안점 이벤트 · 상담 신청 ›</a></p>
 </div>
 <p class="disclaimer">이 칼럼은 일반적인 건강 정보를 위한 글이며, 진단과 치료는 개인 상태에 따라 달라질 수 있습니다.</p>
@@ -231,8 +247,14 @@ def main():
         (OUT / "CNAME").write_text(SITE["domain"] + "\n")
 
     urls = []
+    cta = (SRC / "cta.html").read_text(encoding="utf-8")
     meta, body = parse(SRC / "index.html")
-    urls.append(write("", meta, body, 0, [clinic_ld()]))
+    urls.append(write("", meta, body + cta, 0, [clinic_ld()]))
+
+    # 메뉴별 페이지 (content/pages/*.html)
+    for f in sorted((SRC / "pages").glob("*.html")):
+        m, b = parse(f)
+        urls.append(write(m["path"], m, page_head(m) + b + cta, m["path"].count("/"), []))
 
     cols = []
     for f in sorted((SRC / "column").glob("*.html"), reverse=True):
@@ -253,11 +275,15 @@ def main():
         lst = '<p class="empty">첫 칼럼을 준비하고 있습니다. 궁금한 점은 상담 채널로 편하게 물어봐 주세요.</p>'
     list_meta = {"title": "원장 칼럼 | 후한의원 천안점 편평사마귀·쥐젖·검버섯",
                  "description": "후한의원 천안점 구소라 대표원장이 진료실에서 자주 받는 편평사마귀·쥐젖·비립종·검버섯 질문에 답하는 칼럼입니다. 원인, 감별, 레이저 치료, 치료 후 관리를 다룹니다."}
+    doctor = (SRC / "doctor.html").read_text(encoding="utf-8")
     list_body = f"""<div class="wrap article-wrap">
 <nav class="crumb"><a href="/">홈</a> › 원장 칼럼</nav>
 <p class="label">DOCTOR'S COLUMN</p>
 <h1>원장 칼럼</h1>
 <p>진료실에서 자주 받는 질문을 편평사마귀·쥐젖·비립종·검버섯 중심으로 하나씩 정리합니다.</p>
+</div>
+{doctor}
+<div class="wrap article-wrap">
 {lst}
 <p class="disclaimer">칼럼은 일반적인 건강 정보를 위한 글이며, 진단과 치료는 개인 상태에 따라 달라질 수 있습니다.</p>
 </div>"""

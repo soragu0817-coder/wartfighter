@@ -4,7 +4,13 @@
 - 주소: https://wartfighter.kr (GitHub Pages, 저장소 soragu0817-coder/wartfighter)
 - 도메인을 사면 `build.py`의 `SITE["base_url"]`을 `https://도메인`으로, `SITE["domain"]`을 도메인으로 바꾸고 빌드한다(→ `docs/CNAME` 생성).
 - `static/` 폴더 파일(네이버·구글 확인 파일 등)은 빌드 때 사이트 맨 위에 그대로 복사된다. 지우지 않는다.
-- 메인 페이지 본문은 `content/index.html` 하나. 섹션 순서·가격·전후사진·의료진 정보가 여기 있다.
+- 페이지 구성: 메뉴마다 따로 된 페이지다(한 페이지에 이어 붙이지 않는다).
+  - `content/index.html` 첫 화면(히어로 + 메뉴 안내 카드)
+  - `content/pages/*.html` 메뉴별 페이지: wart(편평사마귀란, 맨 아래 전후사진) / treatment(치료방법) / cost(비용) / skintag(쥐젖) / milium(비립종) / sk(검버섯·점, 맨 아래 전후사진) / cases(전후사진 모음) / faq / access(오시는 길·상담 예약). 머리말에 path·nav·label·title·description·h1·lead.
+  - `content/doctor.html` 의료진 소개 — 원장 칼럼 목록(/column/) 맨 위에 고정.
+  - `content/cta.html` 모든 페이지 맨 아래 상담 배너.
+  - 메뉴 순서는 `build.py`의 `NAV`.
+- 검버섯 전후사진은 자리만 있음(sk.html·cases.html의 주석). 사진을 받으면 `assets/images/sk1-before.jpg`처럼 넣고 주석을 풀고 "준비하고 있습니다" 문구를 지운다.
 - 이미지: `assets/images/`에 파일(logo.png, hero-main.jpg, treatment-co2.jpg, treatment-eryag.jpg, skintag-intro.jpg, doctor-gu.jpg, wart1~4-before/after.jpg)을 넣으면 자동으로 그쪽을 쓴다. 폴더가 비어 있으면 hoocawart.com의 같은 이름 이미지를 불러온다.
 - hoocawart.com과 구성은 같지만 문장은 다르게 쓴다(검색 중복 문서 방지). hoocawart.com 문장을 그대로 복사하지 않는다.
 
@@ -28,7 +34,7 @@
 ## 반드시 지킬 것 (의료광고법·정확성)
 - 칼럼 본문에 치료 후기, 전후 비교, 효과 보장·단정 표현("완치", "100%", "최고", "1위", "부작용 없음", "흉터 없음") 금지
 - 다른 의료기관·치료법 비하 금지
-- 칼럼 본문에는 가격을 적지 않는다(가격은 메인 페이지 비용 섹션과 이벤트 페이지에만).
+- 칼럼 본문에는 가격을 적지 않는다(가격은 비용 페이지 /cost/와 이벤트 페이지에만).
 - 확인되지 않은 시술명·장비명·경력을 지어내지 않는다. 장비는 CO2레이저, 어븀야그(Er:YAG) 레이저, 아그네스(한관종·피지선증식증), 532nm 색소 레이저(주근깨)만. 한관종·피지선증식증 시술로 피파침도 있다.
 - 기간·횟수는 "보통", "경우가 많습니다"처럼 범위로.
 
