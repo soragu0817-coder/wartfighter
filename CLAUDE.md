@@ -43,6 +43,7 @@
 - 주소: 충남 천안시 동남구 만남로 52 문타워 3층 (천안종합버스터미널 앞)
 - 전화 041-622-7073 / 평일 10:30–20:30(점심 13:30–14:30), 토·일 10:00–16:00
 - 주차: 건물 기계식(RV·SUV 불가), 신부동 제5공영주차장 이용 시 주차권 지급
+- 시술 진행: 편평사마귀 시술 중 통증이 있으면 잠시 쉬어 가며 진행, 개수가 많으면 부위를 나눠 진행 가능 (원장님 확인 2026-12-24)
 - 상담·예약: 상담 신청 버튼(상단 메뉴·첫 화면·하단 고정바)은 https://ca.hooclinic.co.kr/clinicPriceSide/reservation.php (build.py `SITE["reservation"]`, 본문에서는 `{reservation}`) · 이벤트 https://ca.hooclinic.co.kr/clinicPrice/eventList.php?cate=1744 · 카카오톡 https://pf.kakao.com/_eNnPj · 네이버 예약 https://m.place.naver.com/hospital/37803413/booking
 
 ## 발행 순서
