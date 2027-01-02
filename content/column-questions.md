@@ -42,7 +42,7 @@
 - [x] 검버섯이 가렵고 점점 두꺼워져요 (2026-12-04, /column/seborrheic-keratosis-itchy-thickening/)
 - [ ] 손등 검버섯도 얼굴처럼 제거할 수 있나요?
 - [ ] 검버섯이 등이랑 가슴에 잔뜩 났어요, 몸에 난 것도 제거하나요?
-- [ ] 검버섯 제거하면 그 자리에 다시 생기나요?
+- [x] 검버섯 제거하면 그 자리에 다시 생기나요? (2027-01-02, /column/seborrheic-keratosis-come-back/)
 - [x] 검버섯이랑 점은 어떻게 구분하나요? (2026-12-20, /column/seborrheic-keratosis-vs-mole/)
 - [ ] 검버섯 제거 후 붉은 자국은 얼마나 가나요?
 
